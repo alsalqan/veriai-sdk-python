@@ -1,6 +1,6 @@
 # VeriAIAgents Partner Preview Package
 
-This documentation-only package describes `veriai-sdk` 0.8.0b1. It references the repository SDK at `sdk/python/` and does not include or duplicate its source tree.
+This documentation-only package describes `veriai-sdk` 0.8.0b1. It references the SDK at the repository root and does not include or duplicate its source tree.
 
 ## Package map
 

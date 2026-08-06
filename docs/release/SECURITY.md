@@ -26,4 +26,4 @@ The SDK enforces verified TLS configuration, paired mTLS credential references, 
 
 The SDK does not manage certificate issuance, private keys, wallets, blockchain nodes, RPC, databases, schedulers, workers, or service deployment. Repository evidence does not establish operational blockchain confirmation or live-service security validation.
 
-See the detailed [Security Model](../partner/Security_Model.md) and [Authentication guide](../python/Authentication.md).
+See the detailed [Security Model](../partner/Security_Model.md) and [Authentication guide](../developer/Authentication.md).

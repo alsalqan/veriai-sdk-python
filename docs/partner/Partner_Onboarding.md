@@ -37,4 +37,4 @@ flowchart TD
 
 Partner acceptance is environment-specific. SDK unit tests and package validation do not prove live endpoint readiness, blockchain operation, performance, availability, or regulatory compliance.
 
-Use the [Python Quick Start](../python/Quick_Start.md) for code and [Release Readiness](Release_Readiness.md) for the evidence gate.
+Use the [Python Quick Start](../developer/Quick_Start.md) for code and [Release Readiness](Release_Readiness.md) for the evidence gate.

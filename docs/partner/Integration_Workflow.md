@@ -49,4 +49,4 @@ sequenceDiagram
 - Reconciliation accepts exactly 64 lowercase hexadecimal digest characters.
 - Do not add unbounded application retries around the SDK.
 
-Detailed code examples are in the [Python Quick Start](../python/Quick_Start.md), [TrustRegistryClient guide](../python/TrustRegistryClient.md), and [AuthorizationClient guide](../python/AuthorizationClient.md).
+Detailed code examples are in the [Python Quick Start](../developer/Quick_Start.md), [TrustRegistryClient guide](../developer/TrustRegistryClient.md), and [AuthorizationClient guide](../developer/AuthorizationClient.md).

@@ -1,6 +1,6 @@
 # Examples
 
-The runnable, mock-only Partner Preview examples are maintained in [`sdk/python/examples/`](../../../../../sdk/python/examples/).
+The runnable, mock-only Partner Preview examples are maintained in [`examples/`](../../../examples/).
 
 - `authorization_demo.py`
 - `trust_registry_demo.py`
