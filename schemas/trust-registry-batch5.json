@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iveritech.com/schemas/trust-registry-batch5.json",
+  "title": "VeriAIAgents BTR Batch 5 and REST v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["publication_request_id", "source_evidence_id", "event_type"],
+  "properties": {
+    "publication_request_id": {"type": "string", "format": "uuid"},
+    "source_evidence_id": {"type": "string", "format": "uuid"},
+    "event_type": {
+      "enum": [
+        "CertificateIssued",
+        "CertificateRevoked",
+        "CertificateSuperseded"
+      ]
+    }
+  },
+  "x-publication-states": [
+    "Requested",
+    "Rejected",
+    "NotConfigured",
+    "Submitted",
+    "Confirmed",
+    "Failed",
+    "ReconciliationRequired"
+  ],
+  "x-api-version": "v1",
+  "x-pcr-schema-versions": [1],
+  "x-pcr-canonicalization-versions": [1],
+  "x-http": {
+    "authentication": "direct-mtls",
+    "api-version-header": "VeriAI-BTR-API-Version: 1",
+    "operations": [
+      {
+        "name": "publish",
+        "method": "POST",
+        "path": "/api/v1/trust/publications",
+        "maximum-attempts": 2
+      },
+      {
+        "name": "get-status",
+        "method": "GET",
+        "path": "/api/v1/trust/publications/{publication_request_id}"
+      },
+      {
+        "name": "reconcile",
+        "method": "POST",
+        "path": "/api/v1/trust/publications/by-digest/{publication_digest}/reconcile"
+      }
+    ]
+  }
+}

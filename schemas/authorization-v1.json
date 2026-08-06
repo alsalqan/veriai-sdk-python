@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iveritech.com/schemas/authorization-v1.json",
+  "title": "VeriAIAgents Authorization API v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "action"],
+  "properties": {
+    "target": {"type": "string"},
+    "action": {"type": "string"},
+    "correlation_id": {
+      "anyOf": [
+        {"type": "string", "format": "uuid"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "x-http": {
+    "method": "POST",
+    "path": "/api/v1/authorization/decisions",
+    "authentication": "direct-mtls"
+  }
+}
