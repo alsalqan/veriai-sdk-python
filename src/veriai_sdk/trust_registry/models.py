@@ -96,7 +96,7 @@ PublicationResponse = Annotated[
     | ConfirmedPublicationResponse,
     Field(discriminator="state"),
 ]
-PUBLICATION_RESPONSE_ADAPTER = TypeAdapter(PublicationResponse)
+PUBLICATION_RESPONSE_ADAPTER: TypeAdapter[PublicationResponse] = TypeAdapter(PublicationResponse)
 
 
 class PublicationStatusResponse(BaseModel):

@@ -25,6 +25,12 @@ classDiagram
 | `AmbiguousOutcomeError` | Transmission may have occurred but no safe outcome is known |
 | `ProtocolError` | Content type, UTF-8, JSON, schema, size, or version violation |
 | `CompatibilityError` | Unsupported compatibility version |
+| `AuthorizationError` | Partner operation is not authorized |
+| `RequestRejectedError` | Certification request was rejected |
+| `CertificateNotIssuedError` | Certificate is not yet available |
+| `CertificateValidationError` | Local key, chain, identity, validity, or profile validation failed |
+| `CertificateStatusError` | Authoritative CAS status could not be established |
+| `TrustVerificationError` | Explicit trust policy failed closed |
 
 ## Public fields
 
@@ -45,6 +51,8 @@ except VeriAISDKError as exc:
 ```
 
 Catch `AmbiguousOutcomeError` before `VeriAISDKError` when applying BTR recovery logic.
+
+`TrustVerificationError.verification_result` retains sanitized booleans and `failed_checks`; it never contains credentials, private-key bytes, or raw service responses.
 
 ## Business outcomes versus exceptions
 

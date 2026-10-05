@@ -228,29 +228,38 @@ class SyncHTTPTransport:
                     correlation_id=correlation_id,
                 )
 
-        if response.status_code != 200:
+        if response.status_code not in operation.success_statuses:
             try:
                 error = ErrorResponse.model_validate(decoded)
-            except ValidationError as exc:
-                raise ProtocolError(
-                    "error_response_invalid",
-                    "The service error response is invalid",
-                    service=service,
-                    operation=operation.name,
-                    correlation_id=correlation_id,
-                ) from exc
+                reason, message, error_correlation, retryable = (
+                    error.error.code, error.error.message,
+                    error.correlation_id, error.error.retryable,
+                )
+            except ValidationError:
+                detail = decoded.get("detail") if isinstance(decoded, dict) else None
+                if not isinstance(detail, str) or not detail:
+                    raise ProtocolError(
+                        "error_response_invalid",
+                        "The service error response is invalid",
+                        service=service,
+                        operation=operation.name,
+                        correlation_id=correlation_id,
+                    ) from None
+                reason, message, error_correlation, retryable = (
+                    detail, "The service rejected the request", correlation_id, False,
+                )
             error_type = (
                 AuthenticationError
                 if response.status_code == 401
                 else TransportError
             )
             raise error_type(
-                error.error.code,
-                error.error.message,
+                reason,
+                message,
                 service=service,
                 operation=operation.name,
-                correlation_id=error.correlation_id,
-                retryable=error.error.retryable,
+                correlation_id=error_correlation,
+                retryable=retryable,
                 status_code=response.status_code,
             )
 
@@ -296,6 +305,6 @@ def _default_client(
         verify=verify,
         cert=cert,
         timeout=timeout,
-        headers={"User-Agent": config.user_agent},
+        headers={"User-Agent": config.user_agent, **dict(material.headers)},
         follow_redirects=False,
     )

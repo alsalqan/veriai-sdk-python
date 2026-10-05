@@ -44,8 +44,9 @@ The distribution source contains frozen development snapshots for Authorization 
 | --- | --- |
 | Authorization v1 decision client | Supported |
 | BTR REST v1 client | Supported |
-| Identity Authority client | Deferred |
-| PKI client | Deferred |
+| Partner enrollment/certificate retrieval client | Supported |
+| Authoritative certificate-status client | Supported |
+| General-purpose IA/PKI administration clients | Deferred |
 | Async API | Deferred |
 | Java, .NET, TypeScript, and Go SDKs | Not part of this Python package |
 | Live endpoint contract tests | Require a separately authorized environment |

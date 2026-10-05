@@ -7,7 +7,7 @@
 | Method | HTTP operation | Return type |
 | --- | --- | --- |
 | `publish(request)` | `POST /api/v1/trust/publications` | `PublicationResponse` |
-| `get_status(publication_request_id=...)` | `GET /api/v1/trust/publications/{publication_request_id}` | `PublicationStatusResponse | None` |
+| `get_status(publication_request_id=...)` | `GET /api/v1/trust/publications?publication_request_id={publication_request_id}&limit=1` | `PublicationStatusResponse | None` |
 | `reconcile(publication_digest=...)` | `POST /api/v1/trust/publications/by-digest/{publication_digest}/reconcile` | `PublicationResponse | None` |
 
 All successful and error responses must use `application/json`. A missing or unsupported BTR version header raises `ProtocolError`.

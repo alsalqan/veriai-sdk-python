@@ -13,7 +13,11 @@ All notable Partner Preview SDK changes are recorded here. The project uses Sema
 - Seven-state discriminated BTR publication response model.
 - BTR API-version enforcement, strict UUID/digest paths, status recovery, and ambiguous-outcome handling.
 - Developer and partner documentation sets.
-- Mock-only Partner Preview examples.
+- A Partner Preview example using the real SDK core and configured service endpoint.
+- Typed certification enrollment, request status, and certificate retrieval.
+- Local key/CSR generation, chain/key/SAN/SPIFFE/profile verification, and CAS status client.
+- Explicit certificate trust and optional governed BTR evidence evaluation.
+- Partner-facing agent/certificate CLI journey and real SDK-core example.
 
 ### Security
 
@@ -24,7 +28,7 @@ All notable Partner Preview SDK changes are recorded here. The project uses Sema
 
 ### Deferred
 
-- Identity Authority and PKI clients.
+- General-purpose Identity Authority and PKI administration clients; the bounded partner `EnrollmentClient` and `CertificateStatusClient` are included.
 - Async and non-Python SDKs.
 - Live endpoint contract testing and production blockchain composition.
 

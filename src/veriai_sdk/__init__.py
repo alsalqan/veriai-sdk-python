@@ -24,6 +24,9 @@ from veriai_sdk.exceptions import (
     VeriAISDKError,
 )
 from veriai_sdk.trust_registry import TrustRegistryClient
+from veriai_sdk.identity import CertificationStatus, EnrollmentClient, EnrollmentRequest, EnrollmentResponse
+from veriai_sdk.pki import CertificateChain, CertificateMetadata, CertificateStatus, CertificateStatusClient, IssuedCertificate, verify_issued_certificate
+from veriai_sdk.trust import BTREvidenceRequirement, TrustVerificationResult, evaluate_agent_trust, verify_agent_trust
 
 __version__ = "0.8.0b1"
 
@@ -46,5 +49,8 @@ __all__ = [
     "TransportError",
     "TrustRegistryClient",
     "VeriAISDKError",
+    "EnrollmentClient", "EnrollmentRequest", "EnrollmentResponse", "CertificationStatus",
+    "CertificateChain", "CertificateMetadata", "CertificateStatus", "CertificateStatusClient", "IssuedCertificate",
+    "verify_issued_certificate", "BTREvidenceRequirement", "TrustVerificationResult", "evaluate_agent_trust", "verify_agent_trust",
     "__version__",
 ]

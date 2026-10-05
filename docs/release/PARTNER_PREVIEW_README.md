@@ -1,10 +1,10 @@
 # VeriAIAgents Python Partner Preview
 
-This release package accompanies `veriai-sdk` 0.8.0b1. It contains release metadata, mock-only examples, and links to the validated developer and partner documentation. It does not duplicate the SDK source tree.
+This release package accompanies `veriai-sdk` 0.8.0b1. It contains release metadata, a real SDK-core partner lifecycle example, and links to the validated developer and partner documentation. It does not duplicate the SDK source tree.
 
 ## Start here
 
-1. Review the [release notes](RELEASE_NOTES.md), [changelog](CHANGELOG.md), and [security guidance](SECURITY.md).
+1. Verify the [distribution manifest](PARTNER_PREVIEW_0.8.0b1_DISTRIBUTION_MANIFEST.md) and review the [release evidence](PARTNER_PREVIEW_0.8.0b1_EVIDENCE.md), [release notes](RELEASE_NOTES.md), [changelog](CHANGELOG.md), and [security guidance](SECURITY.md).
 2. Confirm the [compatibility matrix](../developer/Compatibility.md) and [known limitations](../partner/Known_Limitations.md).
 3. Follow the [Python Quick Start](../developer/Quick_Start.md).
 4. Run the examples from `examples/` with the SDK and its declared dependencies available.
@@ -16,15 +16,18 @@ This release package accompanies `veriai-sdk` 0.8.0b1. It contains release metad
 | --- | --- |
 | `AuthorizationClient` | Available |
 | `TrustRegistryClient` | Available |
-| `IdentityClient` | Deferred |
-| `PKIClient` | Deferred |
+| `EnrollmentClient` | Available |
+| Local identity and CSR | Available |
+| Certificate retrieval and verification | Available |
+| Authoritative certificate status | Available |
+| Explicit certificate/BTR trust evaluation | Available |
 | Async client | Deferred |
 
-The examples use deterministic mocked transports and make no network requests. They demonstrate client composition and typed results, not a live service, production blockchain, or operational SLA.
+The partner lifecycle example uses the real SDK core and configured endpoints. No example exposes administrative certificate operations.
 
 ## Source locations
 
-- SDK: repository root
+- SDK: `src/veriai_sdk/`
 - Examples: `examples/`
 - Developer documentation: `docs/developer/`
 - Partner documentation: `docs/partner/`

@@ -42,7 +42,7 @@ flowchart TB
 
 ## SDK boundaries
 
-The unified namespace reserves service-neutral configuration for Identity Authority, PKI, Authorization, and BTR. Only `AuthorizationClient` and `TrustRegistryClient` are implemented. The SDK does not provide wallets, key management, RPC, databases, schedulers, workers, or runtime composition.
+The unified namespace provides `AuthorizationClient`, `TrustRegistryClient`, bounded partner enrollment/certificate retrieval, and authoritative certificate-status verification. It does not expose IA/PKI administration, wallets, blockchain key management, RPC infrastructure, databases, schedulers, workers, or runtime composition. Partner agent private-key generation is local and remains in partner custody.
 
 ## Data flow properties
 

@@ -1,6 +1,6 @@
 # VeriAIAgents Partner Preview Overview
 
-The Partner Preview exposes a Python 3.12 SDK for integrating agent workloads with VeriAIAgents Authorization and Blockchain Trust Registry (BTR) contracts. The current `veriai-sdk` version is 0.8.0b1.
+The Partner Preview exposes a Python 3.12 SDK for local agent identity initialization, certification enrollment/retrieval, certificate trust/status verification, Authorization, and Blockchain Trust Registry (BTR) contracts. The current `veriai-sdk` version is 0.8.0b1.
 
 ## Available now
 
@@ -13,7 +13,7 @@ The Partner Preview exposes a Python 3.12 SDK for integrating agent workloads wi
 | Typed authorization and publication outcomes | Implemented |
 | Bounded retry and BTR idempotency safeguards | Implemented |
 
-Identity Authority and PKI are platform services, but `IdentityClient` and `PKIClient` are not available in this Partner Preview SDK. Async clients, bearer-token authentication, and non-Python SDKs are also deferred.
+Bounded partner IA/PKI operations are available through `EnrollmentClient` and `CertificateStatusClient`; general-purpose IA/PKI administration clients are not available. Async clients, bearer-token authentication, and non-Python SDKs are also deferred.
 
 ## Preview objective
 

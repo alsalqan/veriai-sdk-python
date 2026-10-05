@@ -17,8 +17,8 @@ flowchart LR
 
 ## Concise workflow
 
-1. The platform's Identity Authority registers the agent and authoritative ownership and lifecycle attributes. This step is outside the current SDK because `IdentityClient` is deferred.
-2. The platform's PKI and workload-identity components issue a certificate containing a SPIFFE identity in the `spiffe://iveritech.com` trust domain. `PKIClient` is also deferred.
+1. The partner locally creates the agent key and CSR and submits the bounded enrollment request through `EnrollmentClient`; authoritative ownership and lifecycle attributes remain platform-controlled.
+2. Privileged administrators approve and issue outside the partner SDK. The partner then retrieves the certificate/chain and verifies its SPIFFE identity and authoritative status through the bounded SDK APIs.
 3. The agent connects using direct TLS 1.3 mTLS. The service derives caller identity from the authenticated peer rather than accepting an agent ID from request JSON.
 4. `AuthorizationClient` requests a decision for a target such as `payments:invoice:123` and action `read`.
 5. The application proceeds only on typed `ALLOW`; typed `DENY` stops the operation without being treated as a network error.

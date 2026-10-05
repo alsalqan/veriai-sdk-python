@@ -1,6 +1,6 @@
 # Examples
 
-The runnable, mock-only Partner Preview examples are maintained in [`examples/`](../../../examples/).
+The runnable Partner Preview examples are maintained in [`examples/`](../../../examples/). The end-to-end example uses the real SDK core and configured endpoints; it does not perform administrative approval or issuance.
 
 - `authorization_demo.py`
 - `trust_registry_demo.py`

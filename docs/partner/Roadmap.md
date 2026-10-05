@@ -14,8 +14,8 @@ This roadmap classifies known follow-on areas. It is not a delivery schedule or 
 
 | Area | Classification |
 | --- | --- |
-| `IdentityClient` | Deferred pending authoritative external wire contract and implementation gate |
-| `PKIClient` | Deferred pending authoritative external wire contract and implementation gate |
+| General-purpose `IdentityClient` | Deferred; bounded partner enrollment is available through `EnrollmentClient` |
+| General-purpose `PKIClient` | Deferred; certificate retrieval/status are available through the bounded partner clients |
 | Async Python client | Deferred |
 | Java, .NET, TypeScript, and Go SDKs | Future, separately gated |
 | Bearer-token authentication | Unsupported unless an authoritative service contract later permits it |

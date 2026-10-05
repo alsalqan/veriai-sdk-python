@@ -9,6 +9,8 @@ from veriai_sdk.exceptions.hierarchy import (
     TimeoutError,
     TransportError,
     VeriAISDKError,
+    AuthorizationError, RequestRejectedError, CertificateNotIssuedError,
+    CertificateValidationError, CertificateStatusError, TrustVerificationError,
 )
 
 __all__ = [
@@ -20,4 +22,6 @@ __all__ = [
     "TimeoutError",
     "TransportError",
     "VeriAISDKError",
+    "AuthorizationError", "RequestRejectedError", "CertificateNotIssuedError",
+    "CertificateValidationError", "CertificateStatusError", "TrustVerificationError",
 ]

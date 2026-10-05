@@ -1,120 +1,30 @@
-"""Authorization-to-BTR flow using deterministic mocked transports only."""
+"""Real Partner Preview enrollment example using the public SDK core.
 
-from __future__ import annotations
-
-from typing import Any
-from uuid import UUID
-
-from veriai_sdk import AuthorizationClient, AuthorizationDecision, AuthorizationRequest
-from veriai_sdk.models import ServiceName
-from veriai_sdk.transport import TransportResponse
-from veriai_sdk.trust_registry import (
-    PublicationEventType,
-    PublicationState,
-    PublishTrustRequest,
-    TrustRegistryClient,
-)
-
-
-REQUEST_ID = UUID("20000000-0000-4000-8000-000000000002")
-EVIDENCE_ID = "40000000-0000-4000-8000-000000000004"
-DIGEST = "a" * 64
-
-
-class MockPartnerPreviewTransport:
-    """Dispatches frozen responses in memory; it has no HTTP client."""
-
-    def request(self, **kwargs: Any) -> TransportResponse:
-        service = kwargs["service"]
-        path = kwargs["path"]
-        if service is ServiceName.AUTHORIZATION:
-            return TransportResponse(
-                200,
-                {},
-                {
-                    "decision_id": "10000000-0000-4000-8000-000000000001",
-                    "correlation_id": "30000000-0000-4000-8000-000000000003",
-                    "decided_at": "2026-08-04T12:00:00Z",
-                    "decision": "ALLOW",
-                    "agent_id": "agent-finance-001",
-                    "identity_id": "identity-finance-001",
-                    "identity_version": 1,
-                    "spiffe_id": (
-                        "spiffe://iveritech.com/agent/finance/"
-                        "agent-finance-001"
-                    ),
-                    "lifecycle_status": "Active",
-                    "target": "payments:invoice:123",
-                    "requested_action": "read",
-                    "matched_scope": "payments:invoice:*:read",
-                    "reason_code": "authorized",
-                    "policy_version": "partner-preview-v1",
-                    "authoritative_resolved_at": "2026-08-04T12:00:00Z",
-                },
-            )
-        if path == "/api/v1/trust/publications":
-            return self._btr_response(
-                {
-                    "publication_request_id": str(REQUEST_ID),
-                    "state": "Confirmed",
-                    "ledger_transaction_reference": "tx-demo-confirmed",
-                    "confirmation_evidence_sha256": "b" * 64,
-                }
-            )
-        if path == f"/api/v1/trust/publications/{REQUEST_ID}":
-            return self._btr_response(
-                {
-                    "api_version": "v1",
-                    "publication_request_id": str(REQUEST_ID),
-                    "publication_digest": DIGEST,
-                    "publication": {
-                        "publication_request_id": str(REQUEST_ID),
-                        "state": "Confirmed",
-                        "ledger_transaction_reference": "tx-demo-confirmed",
-                        "confirmation_evidence_sha256": "b" * 64,
-                    },
-                }
-            )
-        raise AssertionError(f"Unexpected mock request: {service} {path}")
-
-    @staticmethod
-    def _btr_response(body: object) -> TransportResponse:
-        return TransportResponse(
-            200,
-            {"VeriAI-BTR-API-Version": "1"},
-            body,
-        )
-
+Requires VERIAI_IA_URL and VERIAI_ORGANIZATION_ENROLLMENT_KEY. It performs no
+administrative operation and never transmits the generated private key.
+"""
+import os
+from pathlib import Path
+from uuid import uuid4
+from veriai_sdk.identity import EnrollmentClient
+from veriai_sdk.pki import create_csr, generate_rsa_private_key, verify_issued_certificate
 
 def main() -> None:
-    transport = MockPartnerPreviewTransport()
-    authorization = AuthorizationClient(transport).authorize(
-        AuthorizationRequest(
-            target="payments:invoice:123",
-            action="read",
-        )
-    )
-    assert authorization.decision is AuthorizationDecision.ALLOW
+    base_url=os.environ["VERIAI_IA_URL"]
+    credential=os.environ["VERIAI_ORGANIZATION_ENROLLMENT_KEY"]
+    directory=Path(os.environ.get("VERIAI_AGENT_DIRECTORY","partner-agent-01"))
+    directory.mkdir(mode=0o700,exist_ok=False)
+    key=directory/"private-key.pem"; csr=directory/"request.csr.pem"
+    generate_rsa_private_key(key)
+    create_csr(key_path=key,output_path=csr,agent_id="partner-agent-01",organization_id="preview-partner")
+    client=EnrollmentClient(base_url,credential)
+    enrollment=client.submit(csr_path=csr,agent_id="partner-agent-01",display_name="Partner Agent 01",organization_id="preview-partner",capabilities=("partner-preview",),client_request_id=uuid4(),correlation_id=uuid4())
+    print(f"Enrollment: {enrollment.enrollment_request_id} ({enrollment.status})")
+    status=client.status(enrollment.enrollment_request_id)
+    print(f"Status: {status.status}")
+    if status.status=="CertificateIssued":
+        issued=client.retrieve_certificate(enrollment.enrollment_request_id)
+        result=verify_issued_certificate(certificate_pem=issued.certificate_pem.encode("ascii"),chain_pem=issued.certificate_chain_pem.encode("ascii"),key_path=key,agent_id="partner-agent-01",organization_id="preview-partner")
+        print(f"Certificate verified: {result.fingerprint_sha256}")
 
-    trust_registry = TrustRegistryClient(transport)
-    publication = trust_registry.publish(
-        PublishTrustRequest(
-            publication_request_id=REQUEST_ID,
-            source_evidence_id=EVIDENCE_ID,
-            event_type=PublicationEventType.CERTIFICATE_ISSUED,
-        )
-    )
-    assert publication.state == PublicationState.CONFIRMED
-
-    verification = trust_registry.get_status(
-        publication_request_id=REQUEST_ID,
-    )
-    assert verification is not None
-    assert verification.publication.state == PublicationState.CONFIRMED
-    print("Agent authorization: ALLOW")
-    print("Trust publication: Confirmed")
-    print("Trust verification: successful")
-
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__": main()

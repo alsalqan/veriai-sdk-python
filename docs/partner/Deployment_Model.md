@@ -1,6 +1,6 @@
 # Partner Preview Deployment Model
 
-The SDK runs inside the partner application process. It uses synchronous HTTPS connections to separately operated Authorization and BTR endpoints.
+The SDK runs inside the partner application process. It uses synchronous verified HTTPS connections to separately operated enrollment, certificate-status, Authorization, and BTR endpoints as required by the partner workflow.
 
 ## Reference topology
 

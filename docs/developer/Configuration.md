@@ -50,7 +50,9 @@ config = SDKConfig(
 
 Configure only services the application uses. A client request without its service endpoint raises `ConfigurationError` with reason code `service_endpoint_missing`.
 
-Identity Authority and PKI endpoint fields reserve a service-neutral configuration shape; their Partner Preview clients remain deferred.
+Identity Authority and PKI endpoints support enrollment and certificate-status clients. Organization enrollment credentials are projected through `OrganizationEnrollmentCredentialsProvider`; certificate-status service authentication uses the governed mTLS provider.
+
+The CLI reads `VERIAI_ORGANIZATION_ENROLLMENT_KEY`. It never prints this value and never accepts private-key contents as configuration.
 
 ## TLS
 

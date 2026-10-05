@@ -68,4 +68,4 @@ The SDK does not accept an application-supplied agent identifier as authoritativ
 
 ## Partner Preview limitations
 
-The SDK does not provide bearer tokens, SPIFFE Workload API acquisition, certificate issuance, key generation, wallet integration, or automatic credential rotation. A custom provider can supply references obtained by an authorized external credential system without changing service wire contracts.
+The SDK does not provide bearer tokens, SPIFFE Workload API acquisition, administrative certificate issuance, service-authentication key generation, wallet integration, or automatic credential rotation. It does provide local RSA-3072 partner-agent key and CSR generation; that private key is never used as the organization enrollment credential. A custom provider can supply service-authentication references obtained by an authorized external credential system without changing service wire contracts.

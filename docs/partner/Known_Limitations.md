@@ -4,10 +4,10 @@
 
 - Only Python 3.12 (`>=3.12,<3.13`) is supported.
 - Only synchronous APIs are available.
-- `AuthorizationClient` and `TrustRegistryClient` are the only implemented service clients.
-- `IdentityClient` and `PKIClient` are deferred.
+- `AuthorizationClient`, `TrustRegistryClient`, the bounded partner `EnrollmentClient`, and `CertificateStatusClient` are implemented.
+- General-purpose `IdentityClient` and `PKIClient` administration surfaces are deferred.
 - Bearer-token authentication and automatic credential refresh are unavailable.
-- SPIFFE Workload API acquisition, certificate issuance, and key generation are outside the SDK.
+- SPIFFE Workload API acquisition and administrative certificate approval/issuance are outside the SDK. Partner agent RSA-3072 key and CSR generation are local SDK operations.
 - Java, .NET, TypeScript, and Go SDKs are not included.
 
 ## BTR and deployment limitations

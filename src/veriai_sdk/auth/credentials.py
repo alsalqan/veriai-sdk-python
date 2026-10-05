@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import Mapping, Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,6 +15,7 @@ class AuthenticationMaterial(BaseModel):
 
     client_certificate: Path | None = None
     client_private_key: Path | None = Field(default=None, repr=False)
+    headers: Mapping[str, str] = Field(default_factory=dict, repr=False)
 
     @model_validator(mode="after")
     def require_pair(self) -> "AuthenticationMaterial":
