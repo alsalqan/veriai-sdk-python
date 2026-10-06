@@ -2,7 +2,7 @@
 
 ## Supported release
 
-This package documents `veriai-sdk` 0.8.0b1 for Python 3.12. As a beta Partner Preview, it must be evaluated in an authorized non-production environment before broader use.
+This package documents `veriai-sdk` 0.8.0b2 for Python 3.12. As a beta Partner Preview, it must be evaluated in an authorized non-production environment before broader use.
 
 ## Reporting security issues
 
@@ -17,6 +17,7 @@ Use the private security-reporting channel supplied by the VeriAIAgents Partner 
 - Retain each original BTR `publication_request_id` for retry and status recovery.
 - Treat `AmbiguousOutcomeError` as potentially committed and use status lookup rather than generating a replacement ID.
 - Handle negative Authorization and BTR business outcomes explicitly.
+- Keep organization enrollment credentials separate from the partner-mTLS material used by the Partner Preview Gateway status transport.
 
 ## SDK security properties
 

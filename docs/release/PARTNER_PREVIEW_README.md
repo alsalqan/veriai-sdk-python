@@ -1,10 +1,10 @@
 # VeriAIAgents Python Partner Preview
 
-This release package accompanies `veriai-sdk` 0.8.0b1. It contains release metadata, a real SDK-core partner lifecycle example, and links to the validated developer and partner documentation. It does not duplicate the SDK source tree.
+This release package accompanies `veriai-sdk` 0.8.0b2. It contains release metadata, a real SDK-core partner lifecycle example, and links to the validated developer and partner documentation. It does not duplicate the SDK source tree. Version `0.8.0b2` supersedes `0.8.0b1` for Partner Preview Gateway certificate-status access.
 
 ## Start here
 
-1. Verify the [distribution manifest](PARTNER_PREVIEW_0.8.0b1_DISTRIBUTION_MANIFEST.md) and review the [release evidence](PARTNER_PREVIEW_0.8.0b1_EVIDENCE.md), [release notes](RELEASE_NOTES.md), [changelog](CHANGELOG.md), and [security guidance](SECURITY.md).
+1. Verify the [distribution manifest](PARTNER_PREVIEW_0.8.0b2_DISTRIBUTION_MANIFEST.md) and review the [release evidence](PARTNER_PREVIEW_0.8.0b2_EVIDENCE.md), [release notes](RELEASE_NOTES.md), [changelog](CHANGELOG.md), and [security guidance](SECURITY.md). Historical `0.8.0b1` evidence remains immutable.
 2. Confirm the [compatibility matrix](../developer/Compatibility.md) and [known limitations](../partner/Known_Limitations.md).
 3. Follow the [Python Quick Start](../developer/Quick_Start.md).
 4. Run the examples from `examples/` with the SDK and its declared dependencies available.

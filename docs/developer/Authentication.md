@@ -52,7 +52,9 @@ class WorkloadCredentialProvider:
         raise NotImplementedError
 ```
 
-The provider owns credential acquisition and refresh. In version 0.8.0b1, the synchronous transport calls `prepare` when creating a per-service HTTP client; automatic refresh-and-retry is not implemented.
+The provider owns credential acquisition and refresh. In version 0.8.0b2, the synchronous transport calls `prepare` when creating a per-service HTTP client; automatic refresh-and-retry is not implemented.
+
+Partner Gateway deployments use distinct authentication boundaries: the enrollment client uses its organization enrollment credential, and the certificate-status client uses partner mTLS. Do not reuse the enrollment credential for status access.
 
 ## Failure behavior
 

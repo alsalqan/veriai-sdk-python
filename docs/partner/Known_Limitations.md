@@ -17,6 +17,7 @@
 - The default BTR ledger boundary is fail closed and may return `NotConfigured`.
 - A typed `Confirmed` contract exists, but this documentation does not claim production confirmation evidence.
 - Live Partner Preview endpoint contract tests require separate authorization and environment evidence.
+- Package `0.8.0b2` defines the external Partner Gateway status contract but does not deploy the gateway, issue its service identity, or authorize its PKI peer policy.
 - No operational SLA, throughput, latency, disaster-recovery, or capacity commitment is defined.
 
 ## Integration limitations

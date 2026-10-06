@@ -4,7 +4,7 @@ import veriai_sdk.pki
 
 
 def test_public_version_and_authorization_exports():
-    assert veriai_sdk.__version__ == "0.8.0b1"
+    assert veriai_sdk.__version__ == "0.8.0b2"
     assert "AuthorizationClient" in veriai_sdk.__all__
 
 

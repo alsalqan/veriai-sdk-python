@@ -84,6 +84,6 @@ class SDKConfig(BaseModel):
     timeouts: TimeoutConfig = TimeoutConfig()
     retry_policy: RetryPolicy = RetryPolicy()
     compatibility: CompatibilityConfig = CompatibilityConfig()
-    user_agent: str = "veriai-sdk/0.8.0b1"
-    sdk_version: str = "0.8.0b1"
+    user_agent: str = "veriai-sdk/0.8.0b2"
+    sdk_version: str = "0.8.0b2"
     maximum_response_bytes: int = Field(default=1_048_576, ge=1)

@@ -4,7 +4,7 @@ This roadmap classifies known follow-on areas. It is not a delivery schedule or 
 
 ## Implemented baseline
 
-- Python 3.12 package `veriai-sdk` 0.8.0b1.
+- Python 3.12 package `veriai-sdk` 0.8.0b2.
 - Shared immutable configuration, direct mTLS credential references, verified synchronous transport, bounded retries, compatibility metadata, and sanitized exceptions.
 - `AuthorizationClient` for Authorization v1 decisions.
 - `TrustRegistryClient` for BTR REST v1 publish, status, and reconciliation.

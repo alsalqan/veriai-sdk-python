@@ -28,7 +28,7 @@ from veriai_sdk.identity import CertificationStatus, EnrollmentClient, Enrollmen
 from veriai_sdk.pki import CertificateChain, CertificateMetadata, CertificateStatus, CertificateStatusClient, IssuedCertificate, verify_issued_certificate
 from veriai_sdk.trust import BTREvidenceRequirement, TrustVerificationResult, evaluate_agent_trust, verify_agent_trust
 
-__version__ = "0.8.0b1"
+__version__ = "0.8.0b2"
 
 __all__ = [
     "AmbiguousOutcomeError",

@@ -5,7 +5,7 @@
 | Component | Partner Preview support |
 | --- | --- |
 | Distribution | `veriai-sdk` |
-| Package version | `0.8.0b1` |
+| Package version | `0.8.0b2` |
 | Python | `>=3.12,<3.13` |
 | SDK API version | `v1` |
 | Supported service API versions | `v1` |
@@ -55,4 +55,4 @@ Do not interpret reserved configuration fields as evidence that deferred clients
 
 ## Upgrade guidance
 
-Before upgrading, compare the SDK version, service API version, PCR schema version, and PCR canonicalization version. An unsupported version must fail closed rather than being silently coerced. Pin `veriai-sdk==0.8.0b1` when exact Partner Preview behavior is required.
+Before upgrading, compare the SDK version, service API version, PCR schema version, and PCR canonicalization version. An unsupported version must fail closed rather than being silently coerced. Pin `veriai-sdk==0.8.0b2` for Partner Preview Gateway certificate-status access. Version `0.8.0b2` supersedes `0.8.0b1` for that boundary without changing the frozen status models or trust semantics.

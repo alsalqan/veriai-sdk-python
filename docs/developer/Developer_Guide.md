@@ -2,6 +2,8 @@
 
 The `veriai-sdk` Partner Preview supports Python 3.12 and provides synchronous clients for Authorization, the Blockchain Trust Registry (BTR), partner certification enrollment/retrieval, and authoritative certificate status. General-purpose IA/PKI administration clients are deferred.
 
+In `0.8.0b2`, public certificate-status resolution uses the Partner Preview Gateway operation `POST /api/v2/certificate-status/resolve`. Its partner-mTLS transport is configured separately from organization-credential enrollment.
+
 ## Contents
 
 - [Quick Start](Quick_Start.md)

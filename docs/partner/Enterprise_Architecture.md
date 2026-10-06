@@ -8,7 +8,7 @@ VeriAIAgents separates identity, certificate, authorization, and trust-publicati
 flowchart TB
     subgraph Partner[Partner environment]
         W[Agent workload]
-        S[veriai-sdk 0.8.0b1]
+        S[veriai-sdk 0.8.0b2]
         C[mTLS certificate and key references]
         W --> S
         C --> S

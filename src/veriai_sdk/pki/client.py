@@ -17,7 +17,7 @@ class CertificateStatusClient:
             "fingerprint_sha256": fingerprint_sha256}
         try:
             response = self._transport.request(service=ServiceName.PKI, method="POST",
-                path="/internal/v1/certificate-status/resolve", json_body=payload,
+                path="/api/v2/certificate-status/resolve", json_body=payload,
                 correlation_id=request_id, operation=OperationMetadata(
                     name="certificate_status.resolve", maximum_attempts=1,
                     ambiguous_after_transmission=False)).json_body

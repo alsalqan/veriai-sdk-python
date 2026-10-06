@@ -2,6 +2,15 @@
 
 All notable Partner Preview SDK changes are recorded here. The project uses Semantic Versioning and the Partner Preview remains on a pre-1.0 line.
 
+## 0.8.0b2
+
+### Changed
+
+- The public partner certificate-status client now calls `POST /api/v2/certificate-status/resolve` through the Partner Preview Gateway.
+- Enrollment organization credentials and status partner-mTLS configuration remain separate.
+
+The frozen request and response schemas, certificate trust behavior, and BTR requirement semantics are unchanged. Administrative approve/reject/issue operations remain excluded, and no Chain/Workflow Credential is introduced. This beta release makes no production-readiness, SLA, live-endpoint, or production-blockchain claim.
+
 ## 0.8.0b1
 
 ### Added

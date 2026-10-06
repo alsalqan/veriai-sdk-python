@@ -52,6 +52,8 @@ Configure only services the application uses. A client request without its servi
 
 Identity Authority and PKI endpoints support enrollment and certificate-status clients. Organization enrollment credentials are projected through `OrganizationEnrollmentCredentialsProvider`; certificate-status service authentication uses the governed mTLS provider.
 
+For the Partner Preview Gateway, configure separate logical transports: enrollment uses the organization enrollment credential, while certificate status uses partner mTLS and the PKI/status endpoint. The public status operation is `POST /api/v2/certificate-status/resolve`; the organization enrollment credential is not status authorization.
+
 The CLI reads `VERIAI_ORGANIZATION_ENROLLMENT_KEY`. It never prints this value and never accepts private-key contents as configuration.
 
 ## TLS
@@ -80,7 +82,7 @@ See [Retry and Idempotency](Retry_and_Idempotency.md) before changing retry stat
 
 ## Response limits and identity
 
-`maximum_response_bytes` defaults to 1 MiB. Oversized responses raise `ProtocolError`. The default user agent and SDK version are `veriai-sdk/0.8.0b1` and `0.8.0b1`.
+`maximum_response_bytes` defaults to 1 MiB. Oversized responses raise `ProtocolError`. The default user agent and SDK version are `veriai-sdk/0.8.0b2` and `0.8.0b2`.
 
 ## Security notes
 

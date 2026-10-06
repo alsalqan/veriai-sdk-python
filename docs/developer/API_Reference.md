@@ -1,6 +1,8 @@
 # Python SDK API Reference
 
-Partner Preview version: `0.8.0b1`.
+Partner Preview version: `0.8.0b2`.
+
+`CertificateStatusClient.resolve()` sends the frozen four-field request to `POST /api/v2/certificate-status/resolve`. Configure its transport with partner mTLS separately from the organization-credential enrollment transport. The response model and certificate/BTR trust semantics are unchanged from `0.8.0b1`.
 
 Public lifecycle clients and functions:
 
