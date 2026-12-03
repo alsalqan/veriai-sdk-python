@@ -1,5 +1,7 @@
 # Partner Preview Security Model
 
+For prepared `0.8.0b3`, a certificate supplied with its own chain is not an independently trusted anchor. Agent trust evaluation requires a separately configured trust-anchor PEM and authoritative status. BTR `REQUIRED` trust fails closed because the SDK status projection does not establish certificate/chain binding. Certificate checks do not constitute delegation or an authorization decision. X.509 agent certificates and SPIRE workload identities serve different identity boundaries; this SDK neither obtains SPIRE SVIDs nor introduces a chain credential.
+
 The security model is fail closed: missing trust configuration, authentication, authoritative dependencies, compatible protocol data, or ledger capability does not become a successful trust assertion.
 
 ## Connection and caller identity

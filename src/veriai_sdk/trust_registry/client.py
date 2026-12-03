@@ -69,8 +69,8 @@ class TrustRegistryClient:
                 service=ServiceName.TRUST_REGISTRY,
                 method="GET",
                 path=(
-                    "/api/v1/trust/publications/"
-                    f"{request_id}"
+                    "/api/v1/trust/publications?publication_request_id="
+                    f"{request_id}&limit=1"
                 ),
                 json_body=None,
                 correlation_id=None,
@@ -89,10 +89,36 @@ class TrustRegistryClient:
                 return None
             raise
         try:
-            return PublicationStatusResponse.model_validate(
-                response.json_body
-            )
-        except ValidationError as exc:
+            payload = response.json_body
+            if isinstance(payload, dict) and set(payload) == {
+                "api_version", "publication_request_id", "publication_digest", "publication"
+            }:
+                return PublicationStatusResponse.model_validate(payload)
+            if not isinstance(payload, dict) or set(payload) != {"api_version", "items", "page"}:
+                raise ValueError
+            items = payload["items"]
+            if not isinstance(items, list) or len(items) > 1:
+                raise ValueError
+            if not items:
+                return None
+            item = items[0]
+            state = item["publication_state"]
+            publication: dict[str, object] = {
+                "publication_request_id": item["publication_request_id"], "state": state
+            }
+            if state in {"Failed", "ReconciliationRequired"}:
+                publication["reason_code"] = item["reason_code"]
+            elif state == "Submitted":
+                publication["ledger_transaction_reference"] = item["ledger_transaction_reference"]
+            elif state == "Confirmed":
+                evidence = item["ledger_evidence"]
+                publication["ledger_transaction_reference"] = evidence["transaction_reference"]
+                publication["confirmation_evidence_sha256"] = evidence["evidence_sha256"]
+            return PublicationStatusResponse.model_validate({
+                "api_version": "v1", "publication_request_id": item["publication_request_id"],
+                "publication_digest": item["publication_digest"], "publication": publication,
+            })
+        except (ValidationError, KeyError, TypeError, ValueError) as exc:
             raise ProtocolError(
                 "publication_status_response_invalid",
                 "The BTR publication status response is invalid",
@@ -142,9 +168,7 @@ class TrustRegistryClient:
         operation: str,
     ) -> PublicationResponse:
         try:
-            return PUBLICATION_RESPONSE_ADAPTER.validate_python(
-                payload
-            )
+            return PUBLICATION_RESPONSE_ADAPTER.validate_python(payload)
         except ValidationError as exc:
             raise ProtocolError(
                 "publication_response_invalid",

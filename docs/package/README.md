@@ -1,6 +1,6 @@
 # VeriAIAgents Partner Preview Package
 
-This documentation-only package describes `veriai-sdk` 0.8.0b1. It references the SDK at the repository root and does not include or duplicate its source tree.
+This historical documentation-only package describes `veriai-sdk` 0.8.0b1. For the current preview, see [the SDK documentation](../developer/Quick_Start.md) and [release notes](../release/RELEASE_NOTES.md). It references the SDK at the repository root and does not include or duplicate its source tree.
 
 ## Package map
 

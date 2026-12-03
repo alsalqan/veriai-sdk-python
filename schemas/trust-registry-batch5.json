@@ -41,7 +41,7 @@
       {
         "name": "get-status",
         "method": "GET",
-        "path": "/api/v1/trust/publications/{publication_request_id}"
+        "path": "/api/v1/trust/publications?publication_request_id={publication_request_id}"
       },
       {
         "name": "reconcile",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.json_schema import SkipJsonSchema
@@ -59,6 +60,7 @@ class TLSConfig(BaseModel):
 
     use_system_trust: bool = False
     trust_anchor: Path | None = None
+    server_name: str | None = None
 
     @model_validator(mode="after")
     def require_trust(self) -> "TLSConfig":
@@ -66,6 +68,12 @@ class TLSConfig(BaseModel):
             raise ValueError(
                 "select exactly one of system trust or an explicit trust anchor"
             )
+        if self.server_name is not None:
+            if self.trust_anchor is None or re.fullmatch(
+                r"[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?",
+                self.server_name,
+            ) is None:
+                raise ValueError("explicit TLS server name is invalid")
         return self
 
 
@@ -84,6 +92,6 @@ class SDKConfig(BaseModel):
     timeouts: TimeoutConfig = TimeoutConfig()
     retry_policy: RetryPolicy = RetryPolicy()
     compatibility: CompatibilityConfig = CompatibilityConfig()
-    user_agent: str = "veriai-sdk/0.8.0b1"
-    sdk_version: str = "0.8.0b1"
+    user_agent: str = "veriai-sdk/0.8.0b3"
+    sdk_version: str = "0.8.0b3"
     maximum_response_bytes: int = Field(default=1_048_576, ge=1)

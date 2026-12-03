@@ -1,96 +1,26 @@
 # Python SDK Quick Start
 
-## Requirements and installation
-
-The Partner Preview requires Python 3.12. Install the built distribution from your approved artifact source:
+Install the pinned Partner Preview artifact with Python 3.12, then configure the organization enrollment credential without placing it in source control:
 
 ```console
-python3.12 -m pip install veriai-sdk==0.8.0b1
+python3.12 -m pip install ./veriai_sdk-0.8.0b3-py3-none-any.whl
+export VERIAI_ORGANIZATION_ENROLLMENT_KEY='provided-out-of-band'
 ```
 
-The package requires `httpx` and Pydantic. It supports Python `>=3.12,<3.13`.
+## Complete partner journey
 
-## Configure a client
-
-The following example uses an explicit trust anchor and direct mTLS credential references:
-
-```python
-from pathlib import Path
-
-from veriai_sdk import SDKConfig, ServiceEndpoints, TLSConfig
-from veriai_sdk.auth import AuthenticationMaterial, MTLSCredentialsProvider
-from veriai_sdk.transport import SyncHTTPTransport
-from veriai_sdk.trust_registry import TrustRegistryClient
-
-credentials = MTLSCredentialsProvider(
-    AuthenticationMaterial(
-        client_certificate=Path("/run/secrets/client-cert.pem"),
-        client_private_key=Path("/run/secrets/client-key.pem"),
-    )
-)
-config = SDKConfig(
-    endpoints=ServiceEndpoints(
-        trust_registry="https://btr.partner.example",
-    ),
-    tls=TLSConfig(
-        trust_anchor=Path("/etc/veriai/partner-ca.pem"),
-    ),
-    authentication_provider=credentials,
-)
-
-with SyncHTTPTransport(config) as transport:
-    trust_registry = TrustRegistryClient(transport)
+```console
+veriai agent init --agent-id partner-agent-01 --organization-id preview-partner --directory ./agent-01
+veriai cert request --ia-url https://ia.example --csr ./agent-01/request.csr.pem --agent-id partner-agent-01 --display-name "Partner Agent 01" --organization-id preview-partner --capability partner-preview
+veriai cert status --ia-url https://ia.example --enrollment-id <request-uuid>
+veriai cert retrieve --ia-url https://ia.example --enrollment-id <request-uuid> --certificate-out ./agent-01/certificate.pem --chain-out ./agent-01/ca-chain.pem
+veriai cert verify --certificate ./agent-01/certificate.pem --chain ./agent-01/ca-chain.pem --key ./agent-01/private-key.pem --agent-id partner-agent-01 --organization-id preview-partner --trust-anchor /etc/veriai/agent-trust-root.pem
 ```
 
-`TLSConfig(use_system_trust=True)` selects the operating-system trust store instead. Exactly one trust mode must be selected. There is no `verify=False` option.
+`agent init` creates an RSA-3072 private key with mode `0600`, derives its public key, and creates the governed CSR locally. Only the CSR is submitted. Requested capabilities are separate enrollment metadata and become authoritative only after administrator approval.
 
-## Publish trust evidence
+Use the organization enrollment key only with the enrollment transport. Configure a separate status transport with the Partner Gateway base URL, partner mTLS material, and a verified server trust anchor. Certificate status resolves through `POST /api/v2/certificate-status/resolve`.
 
-```python
-from uuid import UUID
+Programmatic integrations use `EnrollmentClient`, `CertificateStatusClient`, `evaluate_agent_trust`, and `verify_agent_trust`. Supply the independently obtained root PEM as `trust_anchor_pem` for trust evaluation. The CLI command above performs local and anchor checks; it does not query status. BTR `REQUIRED` currently fails closed because authoritative certificate/chain binding is not exposed by the SDK status contract.
 
-from veriai_sdk.trust_registry import (
-    PublicationEventType,
-    PublishTrustRequest,
-)
-
-request = PublishTrustRequest(
-    publication_request_id=UUID("20000000-0000-4000-8000-000000000002"),
-    source_evidence_id="40000000-0000-4000-8000-000000000004",
-    event_type=PublicationEventType.CERTIFICATE_ISSUED,
-)
-
-with SyncHTTPTransport(config) as transport:
-    response = TrustRegistryClient(transport).publish(request)
-    print(response.state)
-```
-
-Keep `request` and its `publication_request_id` until the outcome is known. A publication may return `Rejected`, `NotConfigured`, `Failed`, or `ReconciliationRequired`; these are valid typed responses.
-
-## Recover an ambiguous publication
-
-```python
-from veriai_sdk import AmbiguousOutcomeError
-
-with SyncHTTPTransport(config) as transport:
-    client = TrustRegistryClient(transport)
-    try:
-        response = client.publish(request)
-    except AmbiguousOutcomeError:
-        status = client.get_status(
-            publication_request_id=request.publication_request_id,
-        )
-        if status is None:
-            print("Publication is not currently known")
-        else:
-            print(status.publication.state)
-```
-
-Never create a replacement request ID after an ambiguous result. See [Retry and Idempotency](Retry_and_Idempotency.md).
-
-## Next steps
-
-- Configure endpoints and limits in [Configuration](Configuration.md).
-- Review mTLS handling in [Authentication](Authentication.md).
-- Use the complete [TrustRegistryClient guide](TrustRegistryClient.md).
-- Use the separate [AuthorizationClient guide](AuthorizationClient.md).
+For a runnable **offline, synthetic-only** exercise of enrollment, retrieval, certificate status, local/anchor verification and BTR client operations, run `PYTHONPATH=src python examples/partner_preview_offline.py` from `repository root`. It contacts no service and does not demonstrate live issuance or ledger confirmation. The `0.8.0b3` wheel is not published by this preparation.

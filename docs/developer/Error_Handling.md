@@ -1,5 +1,7 @@
 # Python SDK Error Handling
 
+For prepared `0.8.0b3`, configured-anchor path failures raise `CertificateValidationError` (`certificate_trust_anchor_invalid`). `verify_agent_trust` raises `TrustVerificationError` with a structured verification result when its anchor, status or required BTR checks fail. Missing anchor reports `certificate_trust_anchor_required`; a correlated confirmed BTR status without authoritative certificate binding reports `btr_authoritative_binding_unavailable`. Do not retry by weakening the checks or treating a missing binding as success.
+
 SDK failures derive from `VeriAISDKError`. Valid service business outcomes remain typed responses.
 
 ## Hierarchy
@@ -25,6 +27,12 @@ classDiagram
 | `AmbiguousOutcomeError` | Transmission may have occurred but no safe outcome is known |
 | `ProtocolError` | Content type, UTF-8, JSON, schema, size, or version violation |
 | `CompatibilityError` | Unsupported compatibility version |
+| `AuthorizationError` | Partner operation is not authorized |
+| `RequestRejectedError` | Certification request was rejected |
+| `CertificateNotIssuedError` | Certificate is not yet available |
+| `CertificateValidationError` | Local key, chain, identity, validity, or profile validation failed |
+| `CertificateStatusError` | Authoritative CAS status could not be established |
+| `TrustVerificationError` | Explicit trust policy failed closed |
 
 ## Public fields
 
@@ -45,6 +53,8 @@ except VeriAISDKError as exc:
 ```
 
 Catch `AmbiguousOutcomeError` before `VeriAISDKError` when applying BTR recovery logic.
+
+`TrustVerificationError.verification_result` retains sanitized booleans and `failed_checks`; it never contains credentials, private-key bytes, or raw service responses.
 
 ## Business outcomes versus exceptions
 

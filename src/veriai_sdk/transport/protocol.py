@@ -16,6 +16,7 @@ class OperationMetadata:
     ambiguous_after_transmission: bool = True
     maximum_attempts: int | None = None
     retry_timeout: bool = False
+    success_statuses: tuple[int, ...] = (200,)
 
 
 @dataclass(frozen=True, slots=True)

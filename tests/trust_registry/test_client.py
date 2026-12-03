@@ -130,7 +130,7 @@ def test_status_uses_canonical_uuid_path_and_parses_envelope():
     assert status is not None
     assert status.publication_digest == DIGEST
     assert transport.calls[0]["path"] == (
-        f"/api/v1/trust/publications/{REQUEST_ID}"
+        f"/api/v1/trust/publications?publication_request_id={REQUEST_ID}&limit=1"
     )
 
 

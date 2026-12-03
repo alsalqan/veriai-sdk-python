@@ -67,3 +67,20 @@ class ProtocolError(VeriAISDKError):
 
 class CompatibilityError(VeriAISDKError):
     pass
+
+class AuthorizationError(VeriAISDKError): pass
+class RequestRejectedError(VeriAISDKError): pass
+class CertificateNotIssuedError(VeriAISDKError): pass
+class CertificateValidationError(VeriAISDKError): pass
+class CertificateStatusError(VeriAISDKError): pass
+class TrustVerificationError(VeriAISDKError):
+    """Fail-closed trust failure retaining only sanitized typed evidence."""
+
+    def __init__(self, reason_code: str, message: str, *, verification_result: object,
+                 service: ServiceName | None = None, operation: str | None = None,
+                 correlation_id: UUID | None = None, retryable: bool = False,
+                 status_code: int | None = None) -> None:
+        super().__init__(reason_code, message, service=service, operation=operation,
+                         correlation_id=correlation_id, retryable=retryable,
+                         status_code=status_code)
+        self.verification_result = verification_result

@@ -4,7 +4,7 @@ This roadmap classifies known follow-on areas. It is not a delivery schedule or 
 
 ## Implemented baseline
 
-- Python 3.12 package `veriai-sdk` 0.8.0b1.
+- Python 3.12 package `veriai-sdk` 0.8.0b2; 0.8.0b3 trust-boundary changes are prepared and not yet published.
 - Shared immutable configuration, direct mTLS credential references, verified synchronous transport, bounded retries, compatibility metadata, and sanitized exceptions.
 - `AuthorizationClient` for Authorization v1 decisions.
 - `TrustRegistryClient` for BTR REST v1 publish, status, and reconciliation.
@@ -14,8 +14,8 @@ This roadmap classifies known follow-on areas. It is not a delivery schedule or 
 
 | Area | Classification |
 | --- | --- |
-| `IdentityClient` | Deferred pending authoritative external wire contract and implementation gate |
-| `PKIClient` | Deferred pending authoritative external wire contract and implementation gate |
+| General-purpose `IdentityClient` | Deferred; bounded partner enrollment is available through `EnrollmentClient` |
+| General-purpose `PKIClient` | Deferred; certificate retrieval/status are available through the bounded partner clients |
 | Async Python client | Deferred |
 | Java, .NET, TypeScript, and Go SDKs | Future, separately gated |
 | Bearer-token authentication | Unsupported unless an authoritative service contract later permits it |

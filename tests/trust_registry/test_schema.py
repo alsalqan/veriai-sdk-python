@@ -22,7 +22,7 @@ def test_btr_a1_http_contract_snapshot():
         "publish": ("POST", "/api/v1/trust/publications"),
         "get-status": (
             "GET",
-            "/api/v1/trust/publications/{publication_request_id}",
+            "/api/v1/trust/publications?publication_request_id={publication_request_id}",
         ),
         "reconcile": (
             "POST",

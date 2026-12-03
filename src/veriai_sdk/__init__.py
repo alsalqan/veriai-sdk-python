@@ -24,8 +24,11 @@ from veriai_sdk.exceptions import (
     VeriAISDKError,
 )
 from veriai_sdk.trust_registry import TrustRegistryClient
+from veriai_sdk.identity import CertificationStatus, EnrollmentClient, EnrollmentRequest, EnrollmentResponse
+from veriai_sdk.pki import CertificateChain, CertificateMetadata, CertificateStatus, CertificateStatusClient, IssuedCertificate, verify_issued_certificate, verify_trusted_certificate_chain
+from veriai_sdk.trust import BTREvidenceRequirement, TrustVerificationResult, evaluate_agent_trust, verify_agent_trust
 
-__version__ = "0.8.0b1"
+__version__ = "0.8.0b3"
 
 __all__ = [
     "AmbiguousOutcomeError",
@@ -46,5 +49,8 @@ __all__ = [
     "TransportError",
     "TrustRegistryClient",
     "VeriAISDKError",
+    "EnrollmentClient", "EnrollmentRequest", "EnrollmentResponse", "CertificationStatus",
+    "CertificateChain", "CertificateMetadata", "CertificateStatus", "CertificateStatusClient", "IssuedCertificate",
+    "verify_issued_certificate", "verify_trusted_certificate_chain", "BTREvidenceRequirement", "TrustVerificationResult", "evaluate_agent_trust", "verify_agent_trust",
     "__version__",
 ]

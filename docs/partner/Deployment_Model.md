@@ -1,6 +1,8 @@
 # Partner Preview Deployment Model
 
-The SDK runs inside the partner application process. It uses synchronous HTTPS connections to separately operated Authorization and BTR endpoints.
+The SDK runs inside the partner application process. It uses synchronous verified HTTPS connections to separately operated enrollment, certificate-status, Authorization, and BTR endpoints as required by the partner workflow.
+
+Enrollment and certificate status use separate logical transports. Enrollment uses the organization credential; Partner Gateway status resolution uses partner mTLS. This separation does not make administrative certification operations available to partners.
 
 ## Reference topology
 
@@ -8,7 +10,7 @@ The SDK runs inside the partner application process. It uses synchronous HTTPS c
 flowchart LR
     subgraph Partner
         APP[Python 3.12 application]
-        SDK[veriai-sdk 0.8.0b1]
+        SDK[veriai-sdk 0.8.0b3 prepared]
         SEC[Mounted certificate, key, and CA references]
         APP --> SDK
         SEC --> SDK

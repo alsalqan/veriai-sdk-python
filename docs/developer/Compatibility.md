@@ -5,7 +5,7 @@
 | Component | Partner Preview support |
 | --- | --- |
 | Distribution | `veriai-sdk` |
-| Package version | `0.8.0b1` |
+| Package version | `0.8.0b3` (prepared, not published) |
 | Python | `>=3.12,<3.13` |
 | SDK API version | `v1` |
 | Supported service API versions | `v1` |
@@ -44,8 +44,9 @@ The distribution source contains frozen development snapshots for Authorization 
 | --- | --- |
 | Authorization v1 decision client | Supported |
 | BTR REST v1 client | Supported |
-| Identity Authority client | Deferred |
-| PKI client | Deferred |
+| Partner enrollment/certificate retrieval client | Supported |
+| Authoritative certificate-status client | Supported |
+| General-purpose IA/PKI administration clients | Deferred |
 | Async API | Deferred |
 | Java, .NET, TypeScript, and Go SDKs | Not part of this Python package |
 | Live endpoint contract tests | Require a separately authorized environment |
@@ -54,4 +55,4 @@ Do not interpret reserved configuration fields as evidence that deferred clients
 
 ## Upgrade guidance
 
-Before upgrading, compare the SDK version, service API version, PCR schema version, and PCR canonicalization version. An unsupported version must fail closed rather than being silently coerced. Pin `veriai-sdk==0.8.0b1` when exact Partner Preview behavior is required.
+Before upgrading, compare the SDK version, service API version, PCR schema version, and PCR canonicalization version. `0.8.0b3` retains the `0.8.0b2` gateway status route but changes trust behavior: provide a separately trusted `trust_anchor_pem` to agent-trust evaluation; without it verification fails closed. `TrustVerificationResult` adds the required `trust_anchor_valid` field, which changes serialized result shape and direct model construction. `REQUIRED` BTR verification no longer succeeds on a confirmed request ID alone and remains unavailable pending an authoritative binding. Local `verify_issued_certificate` and CLI verification without `--trust-anchor` retain their self-check semantics and must not be interpreted as anchor validation. Runtime-chain Partner Preview access remains unconfirmed.
